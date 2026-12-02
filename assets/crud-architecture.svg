@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace; }
+
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -28; }
+      }
+      @keyframes dashReverse {
+        to { stroke-dashoffset: 28; }
+      }
+      .flow-forward {
+        stroke-dasharray: 8 6;
+        animation: dashFlow 1.2s linear infinite;
+      }
+      .flow-backward {
+        stroke-dasharray: 8 6;
+        animation: dashReverse 1.2s linear infinite;
+      }
+    </style>
+  </defs>
+
+  <rect width="940" height="240" rx="14" fill="url(#archBg)" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="470" y="34" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1.2">REAL-TIME CRUD &amp; JSON PERSISTENCE PIPELINE</text>
+
+  <!-- Animated Flow Connectors -->
+  <!-- Connector 1 -> 2 -->
+  <line x1="216" y1="115" x2="274" y2="115" stroke="#38bdf8" stroke-width="2.5" class="flow-forward"/>
+  <text x="245" y="104" text-anchor="middle" class="mono" font-size="10" fill="#38bdf8">Choice 1-7</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="466" y1="115" x2="524" y2="115" stroke="#818cf8" stroke-width="2.5" class="flow-forward"/>
+  <text x="495" y="104" text-anchor="middle" class="mono" font-size="10" fill="#a5b4fc">Mutate / Read</text>
+
+  <!-- Connector 3 <-> 4 (Bi-directional Load & Save) -->
+  <line x1="706" y1="102" x2="764" y2="102" stroke="#34d399" stroke-width="2.5" class="flow-forward"/>
+  <text x="735" y="92" text-anchor="middle" class="mono" font-size="10" fill="#6ee7b7">save_tasks()</text>
+
+  <line x1="706" y1="134" x2="764" y2="134" stroke="#f59e0b" stroke-width="2.5" class="flow-backward"/>
+  <text x="735" y="152" text-anchor="middle" class="mono" font-size="10" fill="#fcd34d">load_tasks()</text>
+
+  <!-- Node 1: User CLI Loop -->
+  <rect x="26" y="62" width="190" height="118" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="121" y="90" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f8fafc">1. CLI Interface</text>
+  <text x="121" y="112" text-anchor="middle" class="mono" font-size="11.5" fill="#38bdf8">main() Loop</text>
+  <text x="121" y="134" text-anchor="middle" class="sans" font-size="11.5" fill="#cbd5e1">Menu Options (1–7)</text>
+  <text x="121" y="154" text-anchor="middle" class="sans" font-size="11.5" fill="#94a3b8">Input Validation</text>
+
+  <!-- Node 2: CRUD Handlers -->
+  <rect x="276" y="62" width="190" height="118" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="371" y="90" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f8fafc">2. CRUD Engine</text>
+  <text x="371" y="112" text-anchor="middle" class="mono" font-size="11" fill="#a5b4fc">add / display / edit</text>
+  <text x="371" y="132" text-anchor="middle" class="mono" font-size="11" fill="#a5b4fc">complete / delete</text>
+  <text x="371" y="154" text-anchor="middle" class="sans" font-size="11.5" fill="#94a3b8">Auto ID &amp; Stats %</text>
+
+  <!-- Node 3: In-Memory Store -->
+  <rect x="526" y="62" width="180" height="118" rx="12" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="616" y="90" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f8fafc">3. Memory Store</text>
+  <text x="616" y="112" text-anchor="middle" class="mono" font-size="11.5" fill="#d8b4fe">list[dict]</text>
+  <text x="616" y="134" text-anchor="middle" class="sans" font-size="11.5" fill="#cbd5e1">id, title, category</text>
+  <text x="616" y="154" text-anchor="middle" class="sans" font-size="11.5" fill="#94a3b8">priority, status, time</text>
+
+  <!-- Node 4: Disk Persistence -->
+  <rect x="766" y="62" width="148" height="118" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+  <text x="840" y="90" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#f8fafc">4. JSON Storage</text>
+  <text x="840" y="112" text-anchor="middle" class="mono" font-size="11.5" fill="#6ee7b7">tasks.json</text>
+  <text x="840" y="134" text-anchor="middle" class="sans" font-size="11.5" fill="#cbd5e1">UTF-8 Encoded</text>
+  <text x="840" y="154" text-anchor="middle" class="sans" font-size="11.5" fill="#94a3b8">Crash-Safe Fallback</text>
+
+  <!-- Footer Note -->
+  <text x="470" y="214" text-anchor="middle" class="sans" font-size="12" fill="#64748b">Every Create, Update, and Delete operation immediately commits changes to tasks.json</text>
+</svg>
